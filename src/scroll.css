@@ -1,0 +1,30 @@
+/* Lenis owns interpolation. Native smooth scrolling would apply a second easing. */
+html.lenis { scroll-behavior: auto !important; }
+main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
+
+.about-panel {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: max(5.5rem, 8svh) max(2.5rem, 6svh);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One panel plus exactly one viewport of reading time. */
+  .about-panel { position: sticky; top: 0; }
+  .about::after {
+    content: "";
+    display: block;
+    height: 100vh;
+    height: 100svh;
+  }
+  .about .letter { opacity: .24; }
+}
+
+/* Keep the paragraph readable on short landscape screens. */
+@media (min-width: 761px) and (max-height: 760px) {
+  .about-panel .reveal-text { font-size: clamp(2rem, min(5.05vw, 8.4svh), 5rem); }
+}
+@media (max-height: 520px) {
+  .about-panel { padding-block: 5rem 1rem; gap: 1rem; }
+  .about-panel .reveal-text { font-size: clamp(1.35rem, 4.25vw, 2rem); }
+}
